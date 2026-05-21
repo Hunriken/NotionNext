@@ -102,12 +102,7 @@ const LayoutBase = props => {
             <div
               id='container-inner'
               className={`w-full min-h-fit ${fullWidth ? '' : 'max-w-[1800px]'} mx-auto lg:flex lg:space-x-4 justify-center relative z-10`}>
-              
-              {/* 关键：恢复文章的模糊半透明背景 wrapper */}
-              <div className='-mt-16 transition-all duration-300 rounded-md mx-3 lg:border lg:rounded-xl lg:py-4 bg-white dark:bg-black/10 backdrop-blur-md dark:border-white/10'>
-                {children}
-              </div>
-  
+              {children}
             </div>
           </main>
         </div>
