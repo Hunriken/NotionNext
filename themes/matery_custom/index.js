@@ -293,7 +293,7 @@ const LayoutSlug = props => {
     <>
       <div
         id='inner-wrapper'
-        className={`w-full ${fullWidth ? '' : 'lg:max-w-3xl 2xl:max-w-4xl'}`}>
+        className={`w-full ${fullWidth ? 'xl:px-32' : 'lg:max-w-3xl 2xl:max-w-4xl'}`}>
         {/* 文章主体 */}
         <div
           className={`-mt-32 transition-all duration-300 rounded-md mx-3 lg:border lg:rounded-xl lg:py-4 bg-white dark:bg-black/30 backdrop-blur-md  dark:border-white/10`}>
@@ -360,7 +360,7 @@ const LayoutSlug = props => {
         {/*<Announcement {...props} />*/}
 
         {/* 右侧文章目录 */}
-        <CatalogWrapper post={post} />
+        <CatalogWrapper post={post} fullWidth={fullWidth} />
       </div>
     </>
   )
