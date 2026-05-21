@@ -105,8 +105,7 @@ const LayoutBase = props => {
               
               {/* 关键：恢复文章的模糊半透明背景 wrapper */}
               <div className='-mt-16 transition-all duration-300 rounded-md mx-3 lg:border lg:rounded-xl lg:py-4 bg-white dark:bg-black/10 backdrop-blur-md dark:border-white/10'>
-                {/* 如果你希望复用 IsolatedLayout 的结构，直接渲染它 */}
-                <IsolatedLayout post={post} />
+                {children}
               </div>
   
             </div>
@@ -267,10 +266,6 @@ const LayoutSlug = props => {
   const { fullWidth } = useGlobal()
   const router = useRouter()
   const waiting404 = siteConfig('POST_WAITING_TIME_FOR_404') * 1000
-    // ⭐ 关键：如果 Notion 里标记为 isolated，就走独立布局
-    if (post?.type === 'isolated') {
-      return <IsolatedLayout post={post} />
-    }  
   useEffect(() => {
     // 404
     if (!post) {
@@ -287,7 +282,13 @@ const LayoutSlug = props => {
         }
       }, waiting404)
     }
-  }, [post])
+  }, [post, router, waiting404])
+
+  // 如果 Notion 里标记为 isolated，就走独立布局
+  if (post?.type === 'isolated') {
+    return <IsolatedLayout post={post} />
+  }
+
   return (
     <>
       <div
